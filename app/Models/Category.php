@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Category extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'name_en',
+        'slug',
+        'description',
+        'image',
+        'sort_order',
+        'is_active'
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
+
+    public function menuItems()
+    {
+        return $this->hasMany(MenuItem::class);
+    }
+
+    public function activeMenuItems()
+    {
+        return $this->hasMany(MenuItem::class)->where('is_available', true)->orderBy('sort_order');
+    }
+
+    public function menus()
+    {
+        return $this->hasMany(MenuItem::class);
+    }
+}
